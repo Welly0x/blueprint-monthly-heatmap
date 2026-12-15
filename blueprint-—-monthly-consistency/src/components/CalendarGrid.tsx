@@ -42,7 +42,7 @@ export function CalendarGrid({
     >
       {/* Left: Expanded 7-Column Monday-to-Sunday Calendar Heatmap */}
       <div className="w-full min-w-0 max-w-[380px] flex-[0_1_380px] flex justify-start">
-        <div className="w-full pl-4">
+        <div className="w-full pl-8">
           <div className="grid grid-cols-7 gap-[5px] mb-[5px]">
             {WEEKDAY_LABELS.map((label) => (
               <div
