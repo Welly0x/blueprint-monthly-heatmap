@@ -22,9 +22,9 @@ export function ConsistencyRing({
   return (
     <aside
       aria-label="Monthly consistency progress"
-      className="sm:w-[220px] shrink-0 sm:border-l sm:border-neutral-800/80 sm:pl-5 flex flex-col items-center justify-center"
+      className="sm:w-[230px] shrink-0 sm:border-l sm:border-neutral-800/80 sm:pl-5 flex flex-col items-center justify-center"
     >
-      <div className="relative w-[124px] h-[124px] flex items-center justify-center">
+      <div className="relative w-[152px] h-[152px] flex items-center justify-center">
         <svg
           viewBox="0 0 100 100"
           className="w-full h-full -rotate-90"
