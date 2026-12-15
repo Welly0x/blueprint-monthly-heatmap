@@ -31,9 +31,9 @@ export function CalendarGrid({
   const cells = useMemo(() => buildMonthGrid(year, monthIndex), [year, monthIndex]);
   const weekRows = Math.ceil(cells.length / 7);
 
-  // Let the calendar fill the wide left column; each of the seven columns grows evenly.
-  const cellWidthClass = 'w-full';
-  const cellSizeClass = 'w-full aspect-square';
+  // Keep the calendar area at 380px, but use compact fixed-size day cells.
+  const cellWidthClass = 'w-[42px]';
+  const cellSizeClass = 'w-[42px] h-[42px]';
 
   return (
     <section
@@ -43,7 +43,7 @@ export function CalendarGrid({
       {/* Left: Expanded 7-Column Monday-to-Sunday Calendar Heatmap */}
       <div className="w-full min-w-0 max-w-[380px] flex-[0_1_380px] flex justify-start">
         <div className="w-full">
-          <div className="w-full grid grid-cols-7 gap-[5px] mb-[5px]">
+          <div className="grid grid-cols-7 gap-[5px] mb-[5px]">
             {WEEKDAY_LABELS.map((label) => (
               <div
                 key={label}
@@ -54,7 +54,7 @@ export function CalendarGrid({
             ))}
           </div>
 
-          <div className="w-full grid grid-cols-7 gap-[5px]">
+          <div className="grid grid-cols-7 gap-[5px]">
             {cells.map((cell, index) => {
               if (!cell.dateKey || !cell.day) {
                 return (
