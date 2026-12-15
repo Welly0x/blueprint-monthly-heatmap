@@ -31,24 +31,19 @@ export function CalendarGrid({
   const cells = useMemo(() => buildMonthGrid(year, monthIndex), [year, monthIndex]);
   const weekRows = Math.ceil(cells.length / 7);
 
-  // Slightly larger day squares while preserving the original calendar and ring alignment
-  const isSixWeekMonth = weekRows >= 6;
-  const cellWidthClass = isSixWeekMonth
-    ? 'w-[38px] sm:w-[40px]'
-    : 'w-[43px] sm:w-[45px]';
-  const cellSizeClass = isSixWeekMonth
-    ? 'w-[38px] h-[38px] sm:w-[40px] sm:h-[40px]'
-    : 'w-[43px] h-[43px] sm:w-[45px] sm:h-[45px]';
+  // Let the calendar fill the wide left column; each of the seven columns grows evenly.
+  const cellWidthClass = 'w-full';
+  const cellSizeClass = 'w-full aspect-square';
 
   return (
     <section
       aria-label="Monthly consistency calendar"
-      className="flex flex-col sm:flex-row sm:items-center justify-start gap-6 sm:gap-8"
+      className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-6 sm:gap-8"
     >
       {/* Left: Expanded 7-Column Monday-to-Sunday Calendar Heatmap */}
-      <div className="flex-none min-w-0 flex justify-start">
-        <div className="w-fit">
-          <div className="grid grid-cols-7 gap-[5px] mb-[5px]">
+      <div className="flex-1 min-w-0 max-w-[460px] flex justify-start">
+        <div className="w-full">
+          <div className="w-full grid grid-cols-7 gap-[5px] mb-[5px]">
             {WEEKDAY_LABELS.map((label) => (
               <div
                 key={label}
@@ -59,7 +54,7 @@ export function CalendarGrid({
             ))}
           </div>
 
-          <div className="grid grid-cols-7 gap-[5px]">
+          <div className="w-full grid grid-cols-7 gap-[5px]">
             {cells.map((cell, index) => {
               if (!cell.dateKey || !cell.day) {
                 return (
