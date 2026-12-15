@@ -129,7 +129,7 @@ export function CalendarGrid({
       <div className="hidden sm:flex flex-1 min-w-0 px-5 items-center justify-center text-center">
         <div className="max-w-[260px]">
           <div className="mx-auto mb-3 h-px w-8 bg-neutral-700" />
-          <p className="font-serif text-[15px] leading-7 font-medium tracking-[0.01em] text-neutral-200">
+          <p className="font-mono text-[12px] leading-7 font-medium tracking-[0.01em] text-neutral-200">
             “Consistency is choosing progress over perfection, every single day.”
           </p>
           <p className="mt-3 text-[9px] font-medium tracking-[0.2em] text-neutral-600">
