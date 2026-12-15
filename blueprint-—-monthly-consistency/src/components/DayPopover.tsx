@@ -61,8 +61,8 @@ export function DayPopover({
         ? 'right-0'
         : 'left-1/2 -translate-x-1/2';
 
-  // Open upward on lower calendar rows so popover never clips at the bottom of a 250px embed
-  const openUpward = anchorRow >= 2;
+  // Keep the selector below the selected day so it remains visible near the top of the Notion embed.
+  const openUpward = false;
   const verticalAlignClass = openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5';
 
   return (
