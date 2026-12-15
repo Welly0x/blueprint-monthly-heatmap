@@ -41,7 +41,7 @@ export function CalendarGrid({
       className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-4"
     >
       {/* Left: Expanded 7-Column Monday-to-Sunday Calendar Heatmap */}
-      <div className="flex-1 min-w-0 max-w-[560px] flex justify-start">
+      <div className="w-full min-w-0 max-w-[420px] flex-[0_1_420px] flex justify-start">
         <div className="w-full">
           <div className="w-full grid grid-cols-7 gap-[5px] mb-[5px]">
             {WEEKDAY_LABELS.map((label) => (
