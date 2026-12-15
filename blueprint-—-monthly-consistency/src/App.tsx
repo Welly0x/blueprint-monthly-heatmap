@@ -274,7 +274,7 @@ export default function App() {
 
   return (
     <main className="w-full min-h-0 bg-transparent text-neutral-100 flex items-start justify-center p-0">
-      <div className="relative w-full max-w-[568px] bg-transparent border-0 rounded-none px-0 py-0 flex flex-col justify-between">
+      <div className="relative w-full max-w-none bg-transparent border-0 rounded-none px-0 py-0 flex flex-col justify-between">
         {/* Compact Top Header */}
         <header className="flex flex-wrap items-center justify-between gap-2 pb-1.5 mb-2 border-b border-neutral-800/80">
           <div className="flex items-center gap-3 min-w-0">
