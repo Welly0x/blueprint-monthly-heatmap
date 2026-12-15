@@ -31,22 +31,22 @@ export function CalendarGrid({
   const cells = useMemo(() => buildMonthGrid(year, monthIndex), [year, monthIndex]);
   const weekRows = Math.ceil(cells.length / 7);
 
-  // Proportional square sizing (~25-30% larger) with uniform 5-6px spacing while preserving compact widget height
+  // Slightly larger day squares, with a compact centered gap before the consistency ring
   const isSixWeekMonth = weekRows >= 6;
   const cellWidthClass = isSixWeekMonth
-    ? 'w-[29px] sm:w-[31px]'
-    : 'w-[34px] sm:w-[36px]';
+    ? 'w-[33px] sm:w-[35px]'
+    : 'w-[38px] sm:w-[40px]';
   const cellSizeClass = isSixWeekMonth
-    ? 'w-[29px] h-[29px] sm:w-[31px] sm:h-[31px]'
-    : 'w-[34px] h-[34px] sm:w-[36px] sm:h-[36px]';
+    ? 'w-[33px] h-[33px] sm:w-[35px] sm:h-[35px]'
+    : 'w-[38px] h-[38px] sm:w-[40px] sm:h-[40px]';
 
   return (
     <section
       aria-label="Monthly consistency calendar"
-      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+      className="flex flex-col sm:flex-row sm:items-center sm:justify-center gap-5 sm:gap-10"
     >
       {/* Left: Expanded 7-Column Monday-to-Sunday Calendar Heatmap */}
-      <div className="flex-1 min-w-0 flex justify-start">
+      <div className="flex-none min-w-0 flex justify-start">
         <div className="w-fit">
           <div className="grid grid-cols-7 gap-[5px] mb-[5px]">
             {WEEKDAY_LABELS.map((label) => (
