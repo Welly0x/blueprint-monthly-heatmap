@@ -1,0 +1,6 @@
+{
+  "name": "BLUEPRINT — Monthly Consistency",
+  "description": "Minimalist monochrome monthly daily-performance tracker embedded in THE BLUEPRINT 2.0 Notion dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
