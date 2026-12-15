@@ -43,10 +43,10 @@ export function CalendarGrid({
   return (
     <section
       aria-label="Monthly consistency calendar"
-      className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5"
+      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
     >
       {/* Left: Expanded 7-Column Monday-to-Sunday Calendar Heatmap */}
-      <div className="flex-1 min-w-0 flex justify-center sm:justify-start">
+      <div className="flex-1 min-w-0 flex justify-start">
         <div className="w-fit">
           <div className="grid grid-cols-7 gap-[5px] mb-[5px]">
             {WEEKDAY_LABELS.map((label) => (
