@@ -274,7 +274,7 @@ export default function App() {
 
   return (
     <main style={{ width: "100%", height: "470px", display: "flex", alignItems: "center", justifyContent: "center", padding: "12px 16px", boxSizing: "border-box" }} className="bg-transparent text-neutral-100">
-      <div style={{ width: "100%", maxWidth: "700px", margin: "0 auto", transform: "translateY(-28px)" }} className="relative bg-transparent border-0 rounded-none px-0 py-0 flex flex-col justify-between">
+      <div style={{ width: "100%", maxWidth: "680px", margin: "0 auto", transform: "translateY(-80px)" }} className="relative bg-transparent border-0 rounded-none px-0 py-0 flex flex-col justify-between">
         {/* Compact Top Header */}
         <header className="flex flex-wrap items-center justify-between gap-2 pb-1.5 mb-2 border-b border-neutral-800/80">
           <div className="flex items-center gap-3 min-w-0">
