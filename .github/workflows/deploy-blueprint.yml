@@ -1,0 +1,54 @@
+name: Deploy BLUEPRINT to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blueprint-—-monthly-consistency/**"
+      - ".github/workflows/deploy-blueprint.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: blueprint-—-monthly-consistency/package.json
+
+      - name: Install dependencies
+        working-directory: blueprint-—-monthly-consistency
+        run: npm install
+
+      - name: Build
+        working-directory: blueprint-—-monthly-consistency
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /blueprint-monthly-heatmap/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: blueprint-—-monthly-consistency/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
